@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Little World ♡</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #fffaf7;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        #siteFrame {
+            width: 100%;
+            height: calc(100vh - 82px);
+            border: none;
+            display: block;
+        }
+
+        /* MUSIC PLAYER */
+
+        .music-player {
+            height: 82px;
+            width: 100%;
+            padding: 10px 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+
+            background: #fff8f5;
+            border-top: 1px solid #ead1d2;
+            box-shadow: 0 -3px 15px rgba(120, 80, 80, 0.08);
+
+            color: #895f66;
+        }
+
+        .music-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .music-icon {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            background: #f3dfe0;
+            border-radius: 13px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+        }
+
+        .music-info strong {
+            display: block;
+            font-family: Georgia, serif;
+            font-size: 14px;
+        }
+
+        .music-info small {
+            display: block;
+            color: #b18a8d;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .music-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #playPause {
+            width: 43px;
+            height: 43px;
+            border: none;
+            border-radius: 50%;
+            background: #dcaeb7;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        #playPause:hover {
+            background: #c98e9b;
+        }
+
+        .music-note {
+            font-size: 10px;
+            color: #b18a8d;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 480px) {
+            .music-player {
+                padding: 10px 12px;
+                gap: 8px;
+            }
+
+            .music-info strong {
+                font-size: 12px;
+            }
+
+            .music-info small {
+                font-size: 9px;
+            }
+
+            .music-note {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- WEBSITE PAGES -->
+    <iframe
+        id="siteFrame"
+        src="home.html"
+        title="Our Little World">
+    </iframe>
+
+    <!-- MUSIC PLAYER -->
+    <div class="music-player">
+
+        <div class="music-heading">
+            <div class="music-icon">♡</div>
+
+            <div class="music-info">
+                <strong>Best Part ♡</strong>
+                <small>Daniel Caesar ft. H.E.R.</small>
+            </div>
+        </div>
+
+        <div class="music-controls">
+
+            <button id="playPause" aria-label="Play music">
+                ▶
+            </button>
+
+        </div>
+
+        <p class="music-note">
+            A little song for us ♡
+        </p>
+
+    </div>
+
+    <!-- AUDIO FILE -->
+    <audio id="ourSong" preload="metadata">
+        <source src="music/best-part.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById("ourSong");
+        const playButton = document.getElementById("playPause");
+
+        playButton.addEventListener("click", function() {
+
+            if (audio.paused) {
+
+                audio.play().then(() => {
+                    playButton.textContent = "Ⅱ";
+                    playButton.setAttribute("aria-label", "Pause music");
+                }).catch(() => {
+                    alert("Unable to play the song. Please check your MP3 file.");
+                });
+
+            } else {
+
+                audio.pause();
+                playButton.textContent = "▶";
+                playButton.setAttribute("aria-label", "Play music");
+
+            }
+
+        });
+
+        audio.addEventListener("ended", function() {
+            playButton.textContent = "▶";
+            playButton.setAttribute("aria-label", "Play music");
+        });
+    </script>
+
+</body>
+</html>

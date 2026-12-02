@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Timeline ♡</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .timeline-page {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            padding: 65px 20px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .timeline-page h1 {
+            color: #895f66;
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-page .subtitle {
+            color: #a77c7d;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        .timeline-legend {
+            margin: 20px auto 35px;
+            color: #987176;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .calendar-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(260px, 1fr));
+            gap: 25px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .month-card {
+            background: rgba(255, 250, 247, 0.9);
+            border: 1px solid #ead5d3;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 5px 18px rgba(150, 100, 100, 0.08);
+        }
+
+        .month-card h2 {
+            color: #a66f79;
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .weekdays,
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 7px;
+        }
+
+        .weekdays span {
+            color: #b18a8d;
+            font-size: 11px;
+            font-weight: bold;
+            padding-bottom: 8px;
+        }
+
+        .day {
+            min-height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #806c6b;
+            font-size: 12px;
+            position: relative;
+            z-index: 0;
+        }
+
+        /* HEART HIGHLIGHTS */
+
+        .day.special,
+        .day.official {
+            background: transparent;
+            position: relative;
+            font-weight: bold;
+        }
+
+        .day.special::before,
+        .day.official::before {
+            content: "♥";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 34px;
+            z-index: -1;
+            line-height: 1;
+        }
+
+        /* MONTHSARY - DUSTY ROSE */
+
+        .day.special {
+            color: #80636A;
+        }
+
+        .day.special::before {
+            color: #E8BFC3;
+        }
+
+        /* OFFICIAL ANNIVERSARY - BLUSH BEIGE */
+
+        .day.official {
+            color: #80636A;
+        }
+
+        .day.official::before {
+            color: #F3E2DF;
+        }
+
+        .day-label {
+            margin-top: 12px;
+            color: #a77c7d;
+            font-size: 11px;
+            min-height: 15px;
+        }
+
+        .timeline-note {
+            max-width: 500px;
+            margin: 35px auto;
+            color: #987176;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            color: #a77c7d;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-button:hover {
+            color: #895b61;
+        }
+
+        @media (max-width: 600px) {
+            .calendar-container {
+                grid-template-columns: 1fr;
+                max-width: 380px;
+            }
+
+            .timeline-page h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="petals-container"></div>
+
+    <main class="timeline-page">
+
+        <p class="small-text">EVERY LITTLE DATE MATTERS</p>
+
+        <h1>Our Little Timeline ♡</h1>
+
+        <p class="subtitle">
+            Every first day of the month is another chapter of us.
+        </p>
+
+        <div class="timeline-legend">
+            <span>♥ Dusty rose — Monthsary</span><br>
+            <span>♥ Blush beige — Our official anniversary</span>
+        </div>
+
+        <div class="calendar-container" id="calendarContainer"></div>
+
+        <p class="timeline-note">
+            From May 1, the beginning of our story,<br>
+            to every first day that brings us closer. ♡
+        </p>
+
+        <a href="surprise.html" class="back-button">
+            ← Back to Lobby
+        </a>
+
+    </main>
+
+    <script>
+        const months = [
+            { name: "May", year: 2026, month: 4, label: "Our Official Anniversary ♡" },
+            { name: "June", year: 2026, month: 5, label: "1st Monthsary ♡" },
+            { name: "July", year: 2026, month: 6, label: "2nd Monthsary ♡" },
+            { name: "August", year: 2026, month: 7, label: "3rd Monthsary ♡" },
+            { name: "September", year: 2026, month: 8, label: "4th Monthsary ♡" },
+            { name: "October", year: 2026, month: 9, label: "5th Monthsary ♡" },
+            { name: "November", year: 2026, month: 10, label: "6th Monthsary ♡" },
+            { name: "December", year: 2026, month: 11, label: "7th Monthsary ♡" }
+        ];
+
+        const container = document.getElementById("calendarContainer");
+
+        months.forEach(item => {
+            const firstDay = new Date(item.year, item.month, 1).getDay();
+            const totalDays = new Date(item.year, item.month + 1, 0).getDate();
+
+            const card = document.createElement("div");
+            card.className = "month-card";
+
+            let calendar = `
+                <h2>${item.name} ${item.year}</h2>
+
+                <div class="weekdays">
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                </div>
+
+                <div class="days">
+            `;
+
+            for (let i = 0; i < firstDay; i++) {
+                calendar += `<span></span>`;
+            }
+
+            for (let day = 1; day <= totalDays; day++) {
+                let className = "day";
+
+                if (day === 1 && item.month === 4) {
+                    className += " official";
+                } else if (day === 1) {
+                    className += " special";
+                }
+
+                calendar += `
+                    <span class="${className}">
+                        ${day}
+                    </span>
+                `;
+            }
+
+            calendar += `
+                </div>
+                <p class="day-label">${item.label}</p>
+            `;
+
+            card.innerHTML = calendar;
+            container.appendChild(card);
+        });
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

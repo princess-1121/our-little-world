@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="petals-container"></div>
+
+    <main class="memories-container">
+
+        <p class="small-text">LITTLE MOMENTS, BIG MEMORIES</p>
+
+        <h1>Our <span>Memories</span> ♡</h1>
+
+        <p class="memories-subtitle">
+            Every picture holds a story,<br>
+            and every story reminds me of you.
+        </p>
+
+        <div class="memories-gallery">
+
+            <div class="polaroid" onclick="openPhoto(this)">
+                <img src="images/memory1.jpg" alt="Our first picnic" class="memory-photo">
+                <p>Our First Picnic ♡</p>
+                <span>Where our first kiss happened</span>
+            </div>
+
+            <div class="polaroid" onclick="openPhoto(this)">
+                <img src="images/memory2.jpg" alt="First photo booth" class="memory-photo">
+                <p>First Photo Booth</p>
+                <span>Our first little photo strip</span>
+            </div>
+
+            <div class="polaroid" onclick="openPhoto(this)">
+                <img src="images/memory3.jpg" alt="Cam cute picture" class="memory-photo">
+                <p>Cam Cute Pic</p>
+                <span>Just being cute together ♡</span>
+            </div>
+
+            <div class="polaroid" onclick="openPhoto(this)">
+                <img src="images/memory4.jpg" alt="First nostalgic photo" class="memory-photo">
+                <p>First Nostalgic Photo</p>
+                <span>A memory I'll always look back on</span>
+            </div>
+
+            <div class="polaroid" onclick="openPhoto(this)">
+                <img src="images/memory5.jpg" alt="Favorite photo booth" class="memory-photo">
+                <p>My Favorite Photo Booth</p>
+                <span>One of my favorite captures of us</span>
+            </div>
+
+            <div class="polaroid" onclick="openPhoto(this)">
+                <img src="images/memory6.jpg" alt="Our first cinema date" class="memory-photo">
+                <p>Our First Cine</p>
+                <span>A movie date to remember</span>
+            </div>
+
+            <div class="polaroid" onclick="openPhoto(this)">
+                <img src="images/memory7.jpg" alt="Halloween PE project" class="memory-photo">
+                <p>Halloween for PE HAHAHA</p>
+                <span>Our little Halloween moment</span>
+            </div>
+
+            <div class="polaroid" onclick="openPhoto(this)">
+                <img src="images/memory8.jpg" alt="Cute photo booth shot" class="memory-photo">
+                <p>Cool Cute Photobooth Shot</p>
+                <span>Too cute not to keep ♡</span>
+            </div>
+
+        </div>
+
+        <div class="photo-viewer" id="photoViewer">
+            <button class="close-photo" onclick="closePhoto()">×</button>
+            <div id="photoViewerContent"></div>
+        </div>
+
+        <a href="surprise.html" class="back-button">
+            ← Back to Lobby
+        </a>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
